@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Pannello Admin</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; margin: 0; padding: 2rem; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1rem; }
+        h1, h2, h3 { color: #333; }
+        a { color: #007bff; text-decoration: none; }
+        .btn-link-manage { background-color: #6c757d; color: white; padding: 0.3rem 0.6rem; font-size: 0.9em; border-radius: 4px; text-decoration: none; display: inline-block; }
+        form { margin-top: 1rem; padding: 1.5rem; border: 1px solid #eee; border-radius: 5px; }
+        form h3 { margin-top: 0; }
+        input[type="text"], input[type="password"] { display: block; margin-bottom: 1rem; padding: 0.5rem; width: 250px; }
+        button { padding: 0.7rem; border: none; color: white; cursor: pointer; border-radius: 4px; }
+        .btn-add { background-color: #28a745; width: 265px; }
+        .btn-reset { background-color: #ffc107; color: #333; width: 265px; }
+        .btn-action { padding: 0.3rem 0.6rem; margin-left: 0.5rem; font-size: 0.9em; }
+        .btn-toggle-on { background-color: #17a2b8; }
+        .btn-toggle-off { background-color: #fd7e14; }
+        .btn-delete { background-color: #dc3545; }
+        .btn-restore { background-color: #28a745; }
+        .user-list, .trash-list { margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 0.8rem; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; }
+        .message { padding: 1rem; margin-bottom: 1rem; border-radius: 5px; }
+        .message.success { background-color: #d4edda; color: #155724; }
+        .message.error { background-color: #f8d7da; color: #721c24; }
+        .inactive-user { color: #999; text-decoration: line-through; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Pannello Amministrazione</h1>
+            <a href="/dashboard">Torna alla Dashboard</a>
+        </div>
+
+        <% if (message) { %>
+            <div class="message <%= message.type %>"><%= message.text %></div>
+        <% } %>
+
+        <div class="management-forms">
+            <form action="/add-user" method="POST">
+                <h3>Aggiungi Nuovo Utente</h3>
+                <input type="text" name="new_username" placeholder="Username (es. laura.bianchi)" required>
+                <input type="text" name="new_name" placeholder="Nome Completo (es. Laura Bianchi)" required>
+                <input type="password" name="new_password" placeholder="Password Provvisoria" required>
+                <button type="submit" class="btn-add">Aggiungi Utente</button>
+            </form>
+
+            <form action="/reset-password" method="POST">
+                <h3>Resetta Password Utente</h3>
+                <input type="text" name="username" placeholder="Username dell'utente da resettare" required>
+                <input type="password" name="new_password" placeholder="Nuova Password" required>
+                <button type="submit" class="btn-reset">Resetta Password</button>
+            </form>
+        </div>
+
+        <div class="user-list">
+            <h2>Utenti del Sistema</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Nome</th>
+                        <th>Stato</th>
+                        <th>Gestione Link</th> <th>Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <% Object.keys(allUsers).forEach(username => { %>
+                    <% const userDetails = allUsers[username]; %>
+                    <% if (!userDetails.isDeleted) { %>
+                        <tr>
+                            <td class="<%= !userDetails.isActive ? 'inactive-user' : '' %>"><%= username %></td>
+                            <td class="<%= !userDetails.isActive ? 'inactive-user' : '' %>"><%= userDetails.name %></td>
+                            <td><%= userDetails.isActive ? 'Attivo' : 'Disattivato' %></td>
+                            <td>
+                                <a href="/admin/manage-links/<%= username %>" class="btn-link-manage">Gestisci</a>
+                            </td>
+                            <td>
+                                <% if (username !== 'admin') { %>
+                                    <form action="/toggle-active" method="POST" style="display:inline;">
+                                        <input type="hidden" name="username" value="<%= username %>">
+                                        <button type="submit" class="btn-action <%= userDetails.isActive ? 'btn-toggle-off' : 'btn-toggle-on' %>">
+                                            <%= userDetails.isActive ? 'Disattiva' : 'Attiva' %>
+                                        </button>
+                                    </form>
+                                    <form action="/soft-delete" method="POST" style="display:inline;">
+                                        <input type="hidden" name="username" value="<%= username %>">
+                                        <button type="submit" class="btn-action btn-delete">Cestina</button>
+                                    </form>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% } %>
+                <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="trash-list">
+            <h2>Cestino</h2>
+             <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Nome</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <% Object.keys(allUsers).forEach(username => { %>
+                    <% const userDetails = allUsers[username]; %>
+                    <% if (userDetails.isDeleted) { %>
+                         <tr>
+                            <td><%= username %></td>
+                            <td><%= userDetails.name %></td>
+                            <td>
+                                <form action="/restore-user" method="POST" style="display:inline;">
+                                    <input type="hidden" name="username" value="<%= username %>">
+                                    <button type="submit" class="btn-action btn-restore">Ripristina</button>
+                                </form>
+                                <form action="/permanent-delete" method="POST" style="display:inline;">
+                                    <input type="hidden" name="username" value="<%= username %>">
+                                    <button type="submit" class="btn-action btn-delete">Elimina Definitivamente</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% } %>
+                <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

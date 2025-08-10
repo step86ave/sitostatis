@@ -1,0 +1,61 @@
+{
+  "admin": {
+    "password": "$2b$10$DvcsAhQ5rs1WE08BVwTaLeSKWYCK5t2b6wbxx/Wxo3Sxkqq20194G",
+    "role": "admin",
+    "name": "Amministratore",
+    "isActive": true,
+    "isDeleted": false,
+    "links": [
+      {
+        "text": "Pannello di Controllo Google",
+        "url": "https://www.google.com"
+      },
+      {
+        "text": "Documentazione Node.js",
+        "url": "https://nodejs.org/docs"
+      }
+    ]
+  },
+  "mario.rossi": {
+    "password": "ciao123",
+    "role": "user",
+    "name": "Mario Rossi",
+    "isActive": true,
+    "isDeleted": false,
+    "links": []
+  },
+  "stefano": {
+    "password": "$2b$10$DvcsAhQ5rs1WE08BVwTaLeSKWYCK5t2b6wbxx/Wxo3Sxkqq20194G",
+    "role": "admin",
+    "name": "Amministratore",
+    "isActive": true,
+    "isDeleted": false,
+    "links": []
+  },
+  "max.fabrizi": {
+    "password": "$2b$10$n2MUnucSLS8xVMA6JskIdOlM37Lw5qNR5IM04R8PgBS0UlhuVaFYq",
+    "role": "user",
+    "name": "Max Fabrizi",
+    "isActive": true,
+    "isDeleted": false,
+    "links": [
+      {
+        "text": "ANDAMENTALI FATTURATO",
+        "url": "https://app.powerbi.com/view?r=eyJrIjoiYzM2ZDA5YmQtMjEyMS00NGVjLTkxMjEtMGYyYTc1ZjlhNGE3IiwidCI6IjU1ZjU0YjI3LTBkMzUtNDUxZS1iNGViLWFmMmQ3NzU5NGY5MiIsImMiOjh9&pageName=ReportSection716ee36a25589027d159"
+      }
+    ]
+  },
+  "luca": {
+    "password": "$2b$10$GWuN2PiInAKRiW5FlQxmBOK4Tw5C74mpJWrMPwQS6E7WuYTjHfRie",
+    "role": "user",
+    "name": "luca",
+    "isActive": true,
+    "isDeleted": false,
+    "links": [
+      {
+        "text": "minecraft",
+        "url": "www.minecraft.com"
+      }
+    ]
+  }
+}

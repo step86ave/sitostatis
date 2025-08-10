@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestione Link</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; margin: 0; padding: 2rem; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1rem; }
+        h1, h2 { color: #333; }
+        a { color: #007bff; text-decoration: none; }
+        .link-list { list-style: none; padding: 0; margin-top: 2rem; }
+        .link-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #eee; border-radius: 5px; margin-bottom: 0.5rem; }
+        .link-item span { font-weight: bold; }
+        .link-item .url { color: #6c757d; font-size: 0.9em; }
+        form { margin-top: 2rem; padding: 1.5rem; border-top: 1px solid #ddd; }
+        input[type="text"] { display: block; margin-bottom: 1rem; padding: 0.5rem; width: 95%; }
+        button { padding: 0.7rem; border: none; color: white; cursor: pointer; border-radius: 4px; }
+        .btn-add { background-color: #007bff; }
+        .btn-delete { background-color: #dc3545; padding: 0.4rem 0.8rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Gestione Link per: <%= userDetails.name %></h1>
+            <a href="/admin">Torna al Pannello Admin</a>
+        </div>
+
+        <h2>Link Esistenti</h2>
+        <ul class="link-list">
+            <% userDetails.links.forEach((link, index) => { %>
+                <li class="link-item">
+                    <div>
+                        <span><%= link.text %></span><br>
+                        <span class="url"><%= link.url %></span>
+                    </div>
+                    <form action="/admin/delete-link" method="POST">
+                        <input type="hidden" name="username" value="<%= username %>">
+                        <input type="hidden" name="linkIndex" value="<%= index %>">
+                        <button type="submit" class="btn-delete">Elimina</button>
+                    </form>
+                </li>
+            <% }) %>
+            <% if (userDetails.links.length === 0) { %>
+                <p>Nessun link presente per questo utente.</p>
+            <% } %>
+        </ul>
+
+        <form action="/admin/add-link" method="POST">
+            <h2>Aggiungi Nuovo Link</h2>
+            <input type="hidden" name="username" value="<%= username %>">
+            <input type="text" name="link_text" placeholder="Testo del pulsante (es. Google)" required>
+            <input type="text" name="link_url" placeholder="URL completo (es. https://www.google.com)" required>
+            <button type="submit" class="btn-add">Aggiungi Link</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\stefano\\Documents\\SITOSTATIS\\logs\\.75de11187ccf516191f300431afb5a9e78553e2f-audit.json",
+    "files": [
+        {
+            "date": 1754737669718,
+            "name": "C:\\Users\\stefano\\Documents\\SITOSTATIS\\logs\\combined-2025-08-09.log",
+            "hash": "6cb4fa645c01973a13901938cb852450a2c0867ec1fa4604bbe7c19a575ce73b"
+        }
+    ],
+    "hashType": "sha256"
+}

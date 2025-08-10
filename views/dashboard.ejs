@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+     <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; margin: 0; padding: 2rem; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 1rem; }
+        .links-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+        .link-button { display: block; padding: 1rem; background-color: #007bff; color: white; text-align: center; text-decoration: none; border-radius: 5px; }
+        .admin-link { background-color: #28a745; }
+        .logout-link { color: #dc3545; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Ciao, <%= user.name %>!</h1>
+            <a href="/logout" class="logout-link">Logout</a>
+        </div>
+
+        <p>Questa è la tua dashboard personale. Clicca sui pulsanti qui sotto:</p>
+
+        <div class="links-grid">
+            <% user.links.forEach(link => { %>
+                <a href="<%= link.url %>" class="link-button" target="_blank"><%= link.text %></a>
+            <% }) %>
+
+            <% if (user.role === 'admin') { %>
+                <a href="/admin" class="link-button admin-link">Pannello Amministrazione</a>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
